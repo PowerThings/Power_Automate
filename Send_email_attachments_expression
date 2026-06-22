@@ -1,0 +1,15 @@
+if(
+  greater(length(body('Get_attachments')), 0),
+  createArray(
+    addProperty(
+      addProperty(
+        json('{}'),
+        'Name',
+        first(body('Get_attachments'))?['DisplayName']
+      ),
+      'ContentBytes',
+      base64ToBinary(body('Get_attachment_content')?['$content'])
+    )
+  ),
+  json('[]')
+)
